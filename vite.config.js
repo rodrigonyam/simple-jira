@@ -7,4 +7,18 @@ export default defineConfig({
     loader: 'jsx',
     include: /src\/.*\.js$/,
   },
+  optimizeDeps: {
+    entries: ['index.html'],
+    esbuildOptions: {
+      loader: {
+        '.js': 'jsx',
+        '.jsx': 'jsx',
+      },
+    },
+  },
+  build: {
+    rollupOptions: {
+      input: 'index.html',
+    },
+  },
 });
